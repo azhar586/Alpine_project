@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>New Employee Details - Employee App</title>
+
+  <!-- Load app.js first so appData() exists before Alpine initializes -->
+  <script src="app.js" defer></script>
+
+  <!-- Alpine v3 pinned for stability (loads after app.js) -->
+  <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body x-data="appData()" x-init="init()">
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <h2 class="logo"><a href="index.html" class="brand-link">🏢 My Dashboard</a></h2>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="employees.html" class="nav-link">Employees</a></li>
+          <li><a href="reports.html" class="nav-link">Reports</a></li>
+          <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" aria-live="polite">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="left-top"></div>
+
+        <div class="right-top">
+          <div class="lang-switch">
+            <select x-model="lang" @change="switchLang()">
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          <div class="dropdown" x-data="{ open: false }">
+            <button @click="open = !open" :aria-expanded="open" class="dropdown-btn">Menu ⌄</button>
+
+            <div x-show="open" x-cloak x-transition.opacity.duration.150ms class="dropdown-list" @click.outside="open = false" role="menu" aria-label="User menu">
+              <a href="settings.html" role="menuitem">Profile</a>
+              <a href="settings.html" role="menuitem">Settings</a>
+              <a href="#" role="menuitem" @click.prevent="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Employee Form (front page - preserved form layout) -->
+      <section class="form-card" aria-labelledby="form-title">
+        <h2 id="form-title" x-text="labels.newEmployee"></h2>
+
+        <form class="form-grid" @submit.prevent>
+          <div class="field">
+            <label for="firstName" x-text="labels.firstName"></label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" />
+          </div>
+
+          <div class="field">
+            <label for="lastName" x-text="labels.lastName"></label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" />
+          </div>
+
+          <div class="field">
+            <label for="initials" x-text="labels.initials"></label>
+            <input id="initials" name="initials" type="text" />
+          </div>
+
+          <!-- ID type dropdown centered as requested -->
+          <div class="id-select field" style="grid-column: 2 / 3;">
+            <label for="idType">ID Type</label>
+            <select id="idType" x-model="idType" aria-label="ID Type">
+              <option value="">Select ID type</option>
+              <option value="rsa">RSA ID</option>
+              <option value="passport">Passport</option>
+              <option value="old">Old ID</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="idNumber" x-text="labels.idNumber"></label>
+            <input id="idNumber" name="idNumber" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="dob" x-text="labels.dob"></label>
+            <input id="dob" name="dob" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="gender" x-text="labels.gender"></label>
+            <input id="gender" name="gender" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="age" x-text="labels.age"></label>
+            <input id="age" name="age" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="passportNo" x-text="labels.passportNo"></label>
+            <input id="passportNo" name="passportNo" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="oldIdNo" x-text="labels.oldIdNo"></label>
+            <input id="oldIdNo" name="oldIdNo" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="dateOfDeath" x-text="labels.dateOfDeath"></label>
+            <input id="dateOfDeath" name="dateOfDeath" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="claimDate" x-text="labels.claimDate"></label>
+            <input id="claimDate" name="claimDate" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="companyNo" x-text="labels.companyNo"></label>
+            <input id="companyNo" name="companyNo" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="employer" x-text="labels.employer"></label>
+            <select id="employer" name="employer">
+              <option>Select</option>
+              <option>Company A</option>
+              <option>Company B</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" x-text="labels.next"></button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

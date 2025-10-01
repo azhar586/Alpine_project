@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Settings - Employee App</title>
+
+  <script src="app.js" defer></script>
+  <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body x-data="appData()" x-init="init()">
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <h2 class="logo"><a href="index.html" class="brand-link">🏢 My Dashboard</a></h2>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="employees.html" class="nav-link">Employees</a></li>
+          <li><a href="reports.html" class="nav-link">Reports</a></li>
+          <li><a href="settings.html" class="nav-link active">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title"><strong>Settings</strong></div>
+
+        <div class="right-top">
+          <div class="lang-switch">
+            <select x-model="lang" @change="switchLang()">
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          <div class="dropdown" x-data="{ open: false }">
+            <button @click="open = !open" :aria-expanded="open" class="dropdown-btn">Menu ⌄</button>
+            <div x-show="open" x-cloak x-transition.opacity.class="dropdown-list" @click.outside="open = false">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <a href="#" @click.prevent="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="form-card">
+        <h2>Settings</h2>
+
+        <form @submit.prevent="saveSettings()" class="settings-grid">
+          <div class="field">
+            <label>Display name</label>
+            <input type="text" x-model="settings.displayName" />
+          </div>
+
+          <div class="field">
+            <label>Email</label>
+            <input type="email" x-model="settings.email" />
+          </div>
+
+          <div class="field">
+            <label>Default company</label>
+            <select x-model="settings.defaultCompany">
+              <option value="">Select</option>
+              <option>Company A</option>
+              <option>Company B</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Notifications</label>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <label><input type="checkbox" x-model="settings.notifications" /> Enable email notifications</label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn">Save settings</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

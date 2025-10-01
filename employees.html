@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employees - Employee App</title>
+
+  <script src="app.js" defer></script>
+  <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body x-data="appData()" x-init="init()">
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <h2 class="logo"><a href="index.html" class="brand-link">🏢 My Dashboard</a></h2>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="employees.html" class="nav-link active">Employees</a></li>
+          <li><a href="reports.html" class="nav-link">Reports</a></li>
+          <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title"><strong>Employees</strong></div>
+
+        <div class="right-top">
+          <div class="lang-switch">
+            <select x-model="lang" @change="switchLang()">
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          <div class="dropdown" x-data="{ open: false }">
+            <button @click="open = !open" :aria-expanded="open" class="dropdown-btn">Menu ⌄</button>
+            <div x-show="open" x-cloak x-transition.opacity.class="dropdown-list" @click.outside="open = false">
+              <a href="settings.html">Profile</a>
+              <a href="settings.html">Settings</a>
+              <a href="#" @click.prevent="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="form-card">
+        <h2>Employees</h2>
+
+        <div class="employees-toolbar">
+          <input type="search" placeholder="Search by name, ID or company..." x-model="employeeSearch" />
+          <button class="btn" @click="addRandomEmployee()">Add demo employee</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="employees-table" aria-label="Employees table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>ID Type</th>
+                <th>ID Number</th>
+                <th>Company</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <template x-for="(emp, idx) in filteredEmployees()" :key="emp.id">
+                <tr>
+                  <td x-text="idx + 1"></td>
+                  <td>
+                    <strong x-text="emp.name"></strong>
+                    <div class="muted small" x-text="emp.email"></div>
+                  </td>
+                  <td x-text="emp.idTypeLabel"></td>
+                  <td x-text="emp.idNumber"></td>
+                  <td x-text="emp.company"></td>
+                  <td x-text="emp.joined"></td>
+                  <td>
+                    <button class="small-btn" @click="viewEmployee(emp)">View</button>
+                    <button class="small-btn danger" @click="removeEmployee(emp.id)">Delete</button>
+                  </td>
+                </tr>
+              </template>
+
+              <tr x-show="filteredEmployees().length === 0">
+                <td colspan="7" class="muted">No employees found.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

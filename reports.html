@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reports - Employee App</title>
+
+  <script src="app.js" defer></script>
+  <script defer src="https://unpkg.com/alpinejs@3.12.0/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body x-data="appData()" x-init="init()">
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Main navigation">
+      <h2 class="logo"><a href="index.html" class="brand-link">🏢 My Dashboard</a></h2>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="employees.html" class="nav-link">Employees</a></li>
+          <li><a href="reports.html" class="nav-link active">Reports</a></li>
+          <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="page-title"><strong>Reports</strong></div>
+
+        <div class="right-top">
+          <div class="lang-switch">
+            <select x-model="lang" @change="switchLang()">
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+
+          <div class="dropdown" x-data="{ open: false }">
+            <button @click="open = !open" :aria-expanded="open" class="dropdown-btn">Menu ⌄</button>
+            <div x-show="open" x-cloak x-transition.opacity.class="dropdown-list" @click.outside="open = false">
+              <a href="settings.html">Profile</a>
+              <a href="settings.html">Settings</a>
+              <a href="#" @click.prevent="logout()">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="form-card">
+        <h2>Reports</h2>
+
+        <div class="reports-grid">
+          <div class="report-card">
+            <h3>Monthly Hires</h3>
+            <svg width="100%" height="90" viewBox="0 0 300 90" role="img" aria-label="Chart placeholder">
+              <polyline fill="none" stroke="#0d47a1" stroke-width="3" points="10,80 60,58 110,64 160,42 210,48 260,22" />
+            </svg>
+            <p class="muted">Hires trend this year</p>
+            <a href="#" class="link">Generate PDF →</a>
+          </div>
+
+          <div class="report-card">
+            <h3>Claim Summary</h3>
+            <p class="stat-number">3</p>
+            <p class="muted">Claims pending review</p>
+            <a href="#" class="link">Open claims →</a>
+          </div>
+
+          <div class="report-card">
+            <h3>Company Breakdown</h3>
+            <p class="muted">Employees per company</p>
+            <svg width="100%" height="90" viewBox="0 0 200 90" role="img" aria-label="Pie chart placeholder">
+              <circle cx="60" cy="45" r="25" fill="#0d47a1" />
+              <circle cx="120" cy="45" r="20" fill="#ff5252" />
+            </svg>
+            <a href="#" class="link">View details →</a>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
